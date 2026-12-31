@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0B12">
+<title>Soly Era - سنة سلومة</title>
+<style>
+:root{--bg:#F5EFE6;--card:#fff;--text:#3E2A22;--wine:#6D1A2D;--line:#E8DDD0;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.7 "Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+main{max-width:480px;margin:auto;padding:16px}
+header{text-align:center;padding:14px 0 18px}
+h1{font:italic 40px Georgia,"Times New Roman",serif;color:#000;direction:ltr}
+header p{color:var(--wine)}
+section.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+h2{font-size:18px;color:#000;margin-bottom:10px}
+button{font:inherit;cursor:pointer;color:var(--text)}
+.btn{background:var(--wine);color:#fff;border:0;border-radius:30px;padding:10px 24px;margin-top:10px;width:100%}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.moods button{background:var(--bg);border:2px solid transparent;border-radius:16px;padding:8px 0;font-size:12px}
+.moods span{display:block;font-size:26px}
+.moods .on{border-color:var(--wine);background:#fff}
+.note{margin-top:12px;background:var(--bg);border-radius:14px;padding:10px 14px}
+.note:empty{display:none}
+label.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+label.row:last-child{border:0}
+label.row b{margin-inline-start:auto;font-weight:400;color:var(--wine)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--wine)}
+input:checked~span{text-decoration:line-through;opacity:.55}
+.ayah{text-align:center;font:20px/2 "Traditional Arabic","Amiri",serif;color:var(--wine);margin-top:10px}
+small{opacity:.7;display:block}
+textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;color:var(--text);background:#FDFBF8}
+ul{list-style:none}
+li{padding:6px 0;border-bottom:1px dashed var(--line)}
+s{opacity:.55}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal i{font-style:normal;font-size:11px}
+.cal button{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cal .m1{background:#A9C9A4}.cal .m2{background:#F1D67E}.cal .m3{background:#BDB8B3}
+.cal .today{border:2px solid var(--wine)}
+.key{display:flex;justify-content:space-between;font-size:13px;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;border-radius:30px;padding:10px}
+nav .on{background:var(--wine);color:#fff}
+[hidden]{display:none}
+header{background:linear-gradient(150deg,#6D1A2D,#3d0c18);border-radius:28px;padding:24px 16px;margin-bottom:14px;border:1px solid #C9A46A;outline:4px solid #6D1A2D}
+header h1{color:#F5EFE6;letter-spacing:1px}header p{color:#E7CFA2}
+header #word{font-size:18px;margin-top:6px}
+progress{width:100%;height:8px;margin-top:12px;accent-color:#C9A46A}
+h2{font-family:Georgia,"Traditional Arabic",serif;font-size:20px}
+input[type=text],input[type=date]{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;font:inherit;color:var(--text);background:#FDFBF8;margin-top:8px}
+#count{display:block;width:140px;height:140px;margin:10px auto;border-radius:50%;border:2px solid #C9A46A;outline:6px solid var(--wine);outline-offset:-10px;background:#fff;font-size:36px}
+#dhikr{text-align:center;font-size:20px;color:var(--wine)}
+#toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;max-width:456px;margin:auto;background:var(--wine);color:#fff;border-radius:18px;padding:14px;z-index:5;text-align:center}
+.task{display:flex;align-items:center}.task label{flex:1}.task button{border:0;background:none;padding:8px}
+/* dark code theme */
+:root{--bg:#0D0B12;--card:#17141F;--text:#E9E4F0;--wine:#8E2342;--line:#2E2939;--pink:#FF8FB1;--mint:#7EE7C1;color-scheme:dark}
+body{background:var(--bg) radial-gradient(#2E2939 1px,transparent 1px) 0 0/22px 22px}
+header{background:#0A0810;border-color:var(--line);outline:0;text-align:center}
+header h1{font:bold 34px Consolas,Menlo,monospace;color:var(--mint)}
+h1::before{content:"<";color:var(--pink)}h1::after{content:" />";color:var(--pink)}
+header p{color:var(--pink)}
+h2{color:#fff;font-family:Consolas,Menlo,Tahoma,monospace;font-size:18px}
+h2::before{content:"// ";color:var(--mint);unicode-bidi:isolate}
+section.card{border-radius:12px;border-top:3px solid var(--wine)}
+textarea,input[type=text],input[type=date]{background:#0A0810}
+input[type=checkbox],progress{accent-color:var(--mint)}
+label.row b,#dhikr,.ayah{color:var(--pink)}
+.btn{border-radius:8px}
+.moods .on{background:#2A1420;border-color:var(--pink)}
+.cal button{background:#221E2C}
+.cal .m1{background:#7EE7C1;color:#111}.cal .m2{background:#F1D67E;color:#111}.cal .m3{background:#77717F;color:#fff}
+.cal .today{border-color:var(--pink)}
+#count{background:#0A0810;color:var(--mint);font-family:Consolas,Menlo,monospace}
+nav{background:#0A0810}
+#friday{display:none}
+.friday #friday{display:block;border-color:var(--pink);background:linear-gradient(160deg,#3A1224,var(--card))}
+.friday #moneyBox{display:none}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Soly Era</h1><p id="date"></p><p id="word"></p><progress id="bar" max="1" value="0" aria-label="إنجاز النهاردة"></progress><p id="barText"></p></header>
+<div id="toast" role="status" hidden></div>
+
+<div id="today">
+<section class="card">
+<h2>صاحبتك Soly</h2>
+<p id="hello"></p>
+<p class="note" id="memoryNote"></p>
+</section>
+<section class="card" id="friday">
+<h2>جمعتك يا سلومة 🤍</h2>
+<p>النهاردة يومك انتي وبس. لا شغل ولا ضغط، دلعي نفسك على مهلك.</p>
+<div id="fridayList"></div>
+</section>
+<section class="card">
+<h2>ها يا سلومة، مزاجك ايه النهاردة؟</h2>
+<div class="moods" id="moods"></div>
+<p class="note" id="moodMsg" aria-live="polite"></p>
+<p class="note" id="comfort" aria-live="polite"></p>
+</section>
+
+<section class="card">
+<h2>مواقيت الصلاة في ميت غمر</h2>
+<div id="prayers"></div>
+<small>المواعيد محسوبة فلكيًا وممكن تفرق دقيقة أو اتنين عن الأذان.</small>
+</section>
+
+<section class="card">
+<h2>وردك يا قمر</h2>
+<div id="azkar"></div>
+<p class="ayah" id="ayah"></p>
+</section>
+
+<section class="card">
+<h2>برطمان النعم 🫙</h2>
+<input type="text" id="bless" placeholder="نعمة ربنا ادهالك النهاردة">
+<button class="btn" id="addBless">حطيها في البرطمان</button>
+<p class="note" id="blessMsg" aria-live="polite"></p>
+</section>
+<section class="card">
+<h2>سبحتك 📿</h2>
+<p id="dhikr"></p>
+<button id="count" aria-label="سبحي"></button>
+<button class="btn" id="nextDhikr">ذكر تاني</button>
+</section>
+<section class="card">
+<h2>فكريني بالصلاة والأذكار 🔔</h2>
+<small>نزلي تذكيرات ٣٠ يوم وافتحيها بتطبيق التقويم.</small>
+<button class="btn" id="ics">ضيفي التذكيرات لتقويم موبايلك</button>
+</section>
+<section class="card">
+<h2>بكرة عندك ايه؟</h2>
+<p class="note" id="todayPlan"></p>
+<textarea id="tmr" placeholder="مثلًا: عندي امتحان الساعة ١٠ الصبح (كل معاد في سطر)"></textarea>
+<button class="btn" id="planBtn">ظبطيلي بكرة</button>
+<div id="plan"></div>
+</section>
+</div>
+
+<div id="plans" hidden>
+<section class="card">
+<h2>مهامي وخططي ✨</h2>
+<input type="text" id="taskText" placeholder="عايزة تعملي ايه؟">
+<input type="date" id="taskDate" aria-label="ميعادها (اختياري)">
+<button class="btn" id="addTask">ضيفيها</button>
+<div id="tasks"></div>
+</section>
+<section class="card">
+<h2>دي أنا 🤍</h2>
+<input type="text" id="myWord" placeholder="جملتك اللي بتمثلك (هتظهر فوق)">
+<textarea id="dreams" placeholder="أحلامي في ٢٠٢٧..."></textarea>
+</section>
+</div>
+
+<div id="days" hidden>
+<section class="card">
+<h2>اعرفيني أكتر 💌</h2>
+<p id="meWait" class="note">هسألك تاني يوم الجمعة.</p>
+<div id="meForm">
+<input type="text" id="q-happy" placeholder="ايه فرحك الأسبوع ده؟">
+<input type="text" id="q-sad" placeholder="ايه ضايقك؟">
+<input type="text" id="q-help" placeholder="لما بتتضايقي، ايه بيريحك؟">
+<button class="btn" id="saveMe">احفظي</button>
+</div>
+<div id="aboutMe"></div>
+</section>
+<section class="card">
+<h2>يناير ٢٠٢٧</h2>
+<div class="cal" id="cal"></div>
+<div class="key"><span>🟩 يوم حلو</span><span>🟨 متوسط</span><span>⬜ مش أحسن حاجة</span></div>
+</section>
+<section class="card">
+<p id="wait" class="note">سؤال الأسبوع مستنيكي يوم الجمعة 🤍</p>
+<div id="weekly">
+<h2>ايه احلى حاجة حصلتلك الاسبوع ده؟</h2>
+<textarea id="best" placeholder="اكتبي حتى لو حاجة صغيرة..."></textarea>
+<button class="btn" id="saveBest">احفظيها</button>
+<p class="note" id="saved" aria-live="polite"></p>
+</div>
+<ul id="history"></ul>
+</section>
+</div>
+
+<div id="moneyBox">
+<section class="card">
+<h2>فكرة فلوس النهاردة 💸</h2>
+<p id="idea"></p>
+<button class="btn" id="nextIdea">هاتي فكرة تانية</button>
+</section>
+</div>
+</main>
+
+<nav>
+<button data-tab="today" class="on">اليوم</button>
+<button data-tab="plans">مهامي</button>
+<button data-tab="days">ايامي</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const memory={};
+function load(k,d){try{const v=localStorage.getItem('soly:'+k);return v?JSON.parse(v):(memory[k]??d)}catch(e){return memory[k]??d}}
+function save(k,v){memory[k]=v;try{localStorage.setItem('soly:'+k,JSON.stringify(v))}catch(e){}}
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const now=new Date(),todayKey=key(now);
+const dayNum=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const day=load('day:'+todayKey,{checks:{}});
+const saveDay=()=>save('day:'+todayKey,day);
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+
+$('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('date').dir='ltr';
+
+/* المزاج */
+const moods=[
+['😄','مبسوطة','يا سلام على الضحكة دي! وزعي منها على اللي حواليكي، وقولي الحمد لله.'],
+['😌','رايقة','أحلى مود. استغليه واعملي الحاجة اللي بقالك كتير بتأجليها.'],
+['🙂','عادي','العادي نعمة برضه يا سلومة. حاجة صغيرة حلوة ممكن تقلب اليوم.'],
+['😮‍💨','تعبانة','سلامتك يا قلبي. مش لازم تعملي كل حاجة النهاردة، اشربي مية وريحي شوية.'],
+['😔','متضايقة','حقك تتضايقي. خدي نفس، صلي ركعتين أو احكي لحد بتحبيه. انتي مش لوحدك.']];
+function drawMoods(){
+$('moods').replaceChildren(...moods.map((m,i)=>{
+const b=el('button',null,day.mood===i?'on':'');b.append(el('span',m[0]),m[1]);
+b.setAttribute('aria-pressed',day.mood===i);
+b.onclick=()=>{day.mood=i;saveDay();drawMoods()};return b}));
+$('moodMsg').textContent=moods[day.mood]?.[2]||'';
+const me=load('me',{happy:[],sad:[],help:[]}),ideas=[...me.help,...me.happy];
+$('comfort').textContent=day.mood>=3&&ideas.length?'انتي قولتيلي إن دي بتفرحك: '+ideas.slice(-4).join('، ')+'. جربي واحدة منهم دلوقتي 🤍 ولو الضيقة طولت، احكي لحد قريب منك.':'';
+}
+drawMoods();
+
+/* مواقيت الصلاة: طريقة الهيئة المصرية (الفجر 19.5، العشا 17.5) */
+function prayerTimes(date){
+const R=Math.PI/180,lat=30.716,lon=31.262;
+const base=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate());
+const d=base/864e5-10957.5+.5;
+const g=(357.529+.98560028*d)*R,q=(280.459+.98564736*d)%360;
+const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=(23.439-.00000036*d)*R;
+const ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;
+const decl=Math.asin(Math.sin(e)*Math.sin(L));
+let eq=(q/15-ra)%24;if(eq>12)eq-=24;if(eq<-12)eq+=24;
+const noon=12-lon/15-eq;
+const angle=a=>Math.acos((Math.sin(a*R)-Math.sin(lat*R)*Math.sin(decl))/(Math.cos(lat*R)*Math.cos(decl)))/R/15;
+const asr=Math.atan(1/(1+Math.tan(Math.abs(lat*R-decl))))/R;
+return [['الفجر',noon-angle(-19.5)],['الضهر',noon],['العصر',noon+angle(asr)],['المغرب',noon+angle(-.833)],['العشا',noon+angle(-17.5)]]
+.map(([n,h])=>{const at=new Date(base+h*36e5);return [n,at.toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'numeric',minute:'2-digit'}),at]});
+}
+function check(id,text,extra){
+const l=el('label',null,'row'),c=el('input');c.type='checkbox';c.checked=!!day.checks[id];
+c.onchange=()=>{day.checks[id]=c.checked;saveDay();progress()};
+l.append(c,el('span',text));if(extra)l.append(el('b',extra));return l;
+}
+prayerTimes(now).forEach(([n,t],i)=>$('prayers').append(check('p'+i,n,t)));
+$('azkar').append(check('am','أذكار الصباح ☀️'),check('pm','أذكار المساء 🌙'),check('quran','وردي من القرآن 📖'));
+
+const ayat=[
+['إِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٦'],
+['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','البقرة ٢٨٦'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه ١١٤'],
+['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة ١٥٢'],
+['وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ','الضحى ٥'],
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],
+['لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا','التوبة ٤٠'],
+['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق ٣'],
+['إِنَّ اللَّهَ مَعَ الصَّابِرِينَ','البقرة ١٥٣'],
+['لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ','إبراهيم ٧']];
+const a=ayat[dayNum%ayat.length];
+$('ayah').textContent='﴿ '+a[0]+' ﴾';$('ayah').append(el('small',a[1]));
+
+/* خطة بكرة */
+const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),tKey='plan:'+key(tomorrow);
+const blocks=[['الصبح','رياضة خفيفة نص ساعة'],['الضهر','مذاكرة أو تعلم مهارة ساعتين'],['العصر','ترتيب الأوضة ومساعدة في البيت'],['المغرب','شغل على فكرة الفلوس ساعة'],['بالليل','مسلسل أو سوشيال براحتك']];
+const western=s=>s.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+function period(t){
+t=western(t);
+const words=[[/صبح|صباح|بدري/,0],[/ضهر|ظهر/,1],[/عصر/,2],[/مغرب/,3],[/ليل|عشا|مساء|بالليل/,4]];
+const w=words.find(x=>x[0].test(t));if(w)return w[1];
+const m=t.match(/(?:الساعة|الساعه)\s*(\d{1,2})/);
+if(m){const h=+m[1];return h>=7&&h<=11?0:h===12||h<=2?1:h<=4?2:h<=6?3:4}
+return null;
+}
+function drawPlan(){
+const text=load(tKey,'');$('plan').replaceChildren();
+if(!text.trim())return;
+const items=text.split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean);
+const isDate=s=>/معاد|ميعاد|امتحان|محاضر|كورس|درس|دكتور|خروج|مشوار|شغل|مقابلة|انترفيو|فرح|عيد ميلاد|جامعة|كلية|تمرين|زيارة|الساع/.test(s);
+if(!items.some(isDate)){$('plan').append(el('p','كتبتها وحفظتها 🤍 مش باين إن فيه معاد، فبكرة براحتك. لو فيه معاد اكتبي "معاد" أو الساعة.','note'));return}
+const taken={};
+items.filter(isDate).forEach(s=>{
+let p=period(s)??2;
+for(let n=0;n<5&&taken[p];n++)p=(p+1)%5;
+taken[p]=taken[p]?taken[p]+' + '+s:s;
+});
+if(tomorrow.getDay()===5){$('plan').append(el('p','بكرة الجمعة، يومك انتي. خلي معادك بس وسيبي الباقي لراحتك: '+items.filter(isDate).join('، '),'note'));return}
+const ul=el('ul');
+const exam=/امتحان|مقابلة|انترفيو/.test(text);
+blocks.forEach(([time,task],i)=>{
+const li=el('li',time+': ');
+if(taken[i])li.append(el('strong','📌 '+taken[i]+' '),el('s',task),' (أجليها)');
+else if(exam&&(i===2||i===3))li.append(i===2?'مراجعة هادية للمعاد المهم ':'نوم بدري وتجهيز حاجتك ',el('s',task));
+else li.append(task);
+ul.append(li)});
+$('plan').append(el('p','شيلت حاجة قصاد معادك عشان يومك ميتكربسش:','note'),ul);
+}
+$('tmr').value=load(tKey,'');
+$('planBtn').onclick=()=>{save(tKey,$('tmr').value);drawPlan()};
+$('tmr').oninput=()=>save(tKey,$('tmr').value);
+const due=load('plan:'+todayKey,'');
+if(due)$('todayPlan').textContent='فاكرة؟ النهاردة عندك: '+due;
+drawPlan();
+
+/* التقويم */
+const marks=load('cal-2027-01',{}),names=['','يوم حلو','يوم متوسط','مش أحسن حاجة'];
+function drawCal(){
+const cells=['سبت','أحد','اتنين','تلات','أربع','خميس','جمعة'].map(n=>el('i',n));
+const offset=(new Date(2027,0,1).getDay()+1)%7;
+for(let i=0;i<offset;i++)cells.push(el('span'));
+for(let d=1;d<=31;d++){
+const m=marks[d]||0,b=el('button',d.toLocaleString('ar-EG'),'m'+m);
+if(todayKey==='2027-1-'+d)b.classList.add('today');
+b.setAttribute('aria-label','يوم '+d+' '+names[m]);
+b.onclick=()=>{marks[d]=(m+1)%4;save('cal-2027-01',marks);drawCal()};
+cells.push(b)}
+$('cal').replaceChildren(...cells);
+}
+drawCal();
+
+/* أحلى حاجة في الأسبوع (الأسبوع بيبدأ السبت) */
+const wk=key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-(now.getDay()+1)%7));
+const bests=load('best',{});
+$('best').value=load('draft:'+wk,bests[wk]||'');
+$('best').oninput=()=>{save('draft:'+wk,$('best').value);$('saved').textContent=''};
+function drawBest(){
+$('history').replaceChildren(...Object.entries(bests).reverse().map(([k,v])=>{
+const li=el('li',v),[y,m,d]=k.split('-');
+li.append(el('small','أسبوع '+new Date(y,m-1,d).toLocaleDateString('ar-EG',{day:'numeric',month:'long'})));return li}));
+}
+$('saveBest').onclick=()=>{
+const v=$('best').value.trim();
+if(!v){$('saved').textContent='اكتبي حاجة الأول يا سلومة';return}
+bests[wk]=v;save('best',bests);$('saved').textContent='اتحفظت 🤍';drawBest();
+};
+drawBest();
+
+/* أفكار الفلوس */
+const ideas=[
+'اعملي توكات وسكرانشي قماش، وابدئي بـ١٠ قطع لصحابك.',
+'صممي دعوات خطوبة وأعياد ميلاد إلكترونية من الموبايل.',
+'ادّي دروس تأسيس عربي أو إنجليزي لأطفال الجيران بموافقة أهاليهم.',
+'اكتبي ونسقي أبحاث وملفات للناس على الكمبيوتر (تنسيق مش غش).',
+'اعملي حلويات في كوبايات بالطلب لقرايبك ومعارفك.',
+'بيعي هدومك وكتبك اللي حالتها حلوة ومش بتستخدميها.',
+'غلفي هدايا وجهزي بوكسات للمناسبات.',
+'صوري منتجات المحلات الصغيرة بالموبايل بمقابل بسيط.',
+'اعملي ريلز ومونتاج بسيط لمشروع صغير في منطقتك.',
+'اعملي ميداليات وإكسسوارات خرز بأسماء حسب الطلب.',
+'صممي ملازم وجداول مذاكرة شيك وبيعيها PDF.',
+'اتعلمي كروشيه واعملي شنط صغيرة أو كوسترات.',
+'اعملي شموع ديكور في البيت، واتعلمي الأمان الأول.',
+'ديري صفحة سوشيال لمحل قريب من أهلك: بوستات ورد على الرسايل.',
+'ترجمي نصوص قصيرة وبسيطة وراجعيها كويس قبل التسليم.',
+'جهزي ساندوتشات أو وجبات خفيفة بالطلب لزمايلك.',
+'اعملي تابلوهات خط عربي أو رسم بأسماء الناس.',
+'دخلي بيانات أونلاين لمواقع موثوقة، وأي حد يطلب فلوس مقدم ابعدي عنه.',
+'طرزي حروف على طرح وتوت باج.',
+'حوشي ١٠ جنيه من كل مكسب في حصالة "راس المال".'];
+if(day.skip==null)day.skip=0;
+const drawIdea=()=>$('idea').textContent=ideas[(dayNum+day.skip)%ideas.length];
+$('nextIdea').onclick=()=>{day.skip++;saveDay();drawIdea()};
+drawIdea();
+
+/* التنقل */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+const t=b.dataset.tab;
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+$('today').hidden=$('moneyBox').hidden=t!=='today';
+$('days').hidden=t!=='days';$('plans').hidden=t!=='plans';scrollTo(0,0);
+});
+/* المهام */
+let tasks=load('tasks',[]);
+function progress(){
+const mine=tasks.filter(t=>(!t.done&&(!t.date||t.date<=iso))||t.doneOn===todayKey);
+const done=['p0','p1','p2','p3','p4','am','pm','quran'].filter(k=>day.checks[k]).length+mine.filter(t=>t.done).length;
+const v=done/(8+mine.length);$('bar').value=v;
+$('barText').textContent=v===0?'يلا نبدأ يومنا بذكر ربنا':v<1?'خلصتي '+done.toLocaleString('ar-EG')+' من '+(8+mine.length).toLocaleString('ar-EG')+'، كملي يا قمر':'يومك كامل، ربنا يتقبل 🤍';
+}
+const iso=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function drawTasks(){
+$('tasks').replaceChildren(...tasks.map((t,i)=>{
+const row=el('div',null,'task'),l=el('label',null,'row'),c=el('input'),x=el('button','✕');
+c.type='checkbox';c.checked=t.done;
+c.onchange=()=>{t.done=c.checked;t.doneOn=c.checked?todayKey:null;save('tasks',tasks);progress()};
+l.append(c,el('span',t.text+(t.date?' ('+t.date+')':'')));
+x.setAttribute('aria-label','امسحي');x.onclick=()=>{tasks.splice(i,1);save('tasks',tasks);drawTasks()};
+row.append(l,x);return row}));
+progress();
+}
+$('addTask').onclick=()=>{const v=$('taskText').value.trim();if(!v)return;
+tasks.push({text:v,date:$('taskDate').value,done:false});save('tasks',tasks);$('taskText').value=$('taskDate').value='';drawTasks()};
+drawTasks();
+
+/* دي أنا */
+const showWord=()=>$('word').textContent=load('myWord','');
+$('myWord').value=load('myWord','');$('dreams').value=load('dreams','');
+$('myWord').oninput=e=>{save('myWord',e.target.value);showWord()};
+$('dreams').oninput=e=>save('dreams',e.target.value);
+showWord();
+
+/* السبحة */
+const adhkar=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صل على سيدنا محمد'];
+day.dhikr=day.dhikr||0;day.counts=day.counts||{};
+const drawDhikr=()=>{$('dhikr').textContent=adhkar[day.dhikr];$('count').textContent=(day.counts[day.dhikr]||0).toLocaleString('ar-EG')};
+$('count').onclick=()=>{day.counts[day.dhikr]=(day.counts[day.dhikr]||0)+1;saveDay();drawDhikr();navigator.vibrate?.(20)};
+$('nextDhikr').onclick=()=>{day.dhikr=(day.dhikr+1)%adhkar.length;saveDay();drawDhikr()};
+drawDhikr();
+
+/* تذكير جوه الابليكيشن وهو مفتوح */
+const times=prayerTimes(now);let shown='';
+function remind(){
+const i=times.findIndex((p,i)=>{const m=Date.now()-p[2];return m>=0&&m<18e5&&!day.checks['p'+i]});
+if(i<0){$('toast').hidden=true;return}
+if(shown===i)return;shown=i;
+$('toast').textContent='🤍 قومي يا سلومة، '+times[i][0]+' أذن. صلي وبعدين كملي. (دوسي للإخفاء)';$('toast').hidden=false;
+}
+$('toast').onclick=()=>$('toast').hidden=true;
+remind();setInterval(remind,3e4);
+
+/* ملف تذكيرات للتقويم */
+$('ics').onclick=()=>{
+const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+const out=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Soly Era//AR'];
+const add=(id,at,title)=>out.push('BEGIN:VEVENT','UID:'+id+'@solyera','DTSTAMP:'+f(new Date()),'DTSTART:'+f(at),'DURATION:PT10M','SUMMARY:'+title,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+for(let n=0;n<30;n++){
+const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n),t=prayerTimes(d),k=key(d);
+t.forEach((p,i)=>add(k+'-'+i,p[2],'قومي صلي '+p[0]+' يا سلومة 🤍'));
+add(k+'-am',new Date(+t[0][2]+30*6e4),'أذكار الصباح ☀️');
+add(k+'-pm',new Date(+t[2][2]+30*6e4),'أذكار المساء 🌙');
+}
+out.push('END:VCALENDAR');
+const a=el('a');a.href=URL.createObjectURL(new Blob([out.join('\r\n')],{type:'text/calendar'}));
+a.download='soly-reminders.ics';a.click();
+};
+
+/* الجمعة */
+const isFriday=now.getDay()===5;
+document.body.classList.toggle('friday',isFriday);
+$('weekly').hidden=!isFriday;$('wait').hidden=isFriday;
+['سورة الكهف 📖','الصلاة على النبي كتير 🤍','دش رايق وعناية ببشرتي وشعري 🧖‍♀️','ألبس حاجة بحبها 👗','أعمل أكلة أو مشروب بحبه ☕','ساعة لهوايتي من غير موبايل 🎨','قعدة حلوة مع أهلي 🏡','أكتب أحلى حاجة في أسبوعي (في ايامي) ✍️']
+.forEach((t,i)=>$('fridayList').append(check('f'+i,t)));
+
+/* صاحبتك */
+const hr=now.getHours();
+const hi=hr>=5&&hr<12?'صباح الفل يا سلومة ☀️':hr>=12&&hr<18?'ازيك يا قمر، يومك ماشي ازاي؟':'مساء الورد يا سلومة 🌙';
+const pushes=['خطوة صغيرة النهاردة أحسن من خطة كبيرة متأجلة.','اجتهدي على قدك، وسيبي النتيجة على ربنا.','ما تقارنيش أولك بنص طريق حد تاني.','لو وقعتي في يوم، عادي. قومي وكملي.','تعبك مش رايح على الفاضي، استمري.','ابدئي بأصعب حاجة ربع ساعة بس.','افرحي باللي عملتيه قبل ما تفكري في اللي فاضل.'];
+$('hello').textContent=hi+' '+pushes[dayNum%pushes.length];
+const jar=load('jar',[]);
+function drawJar(){
+const old=jar.filter(x=>x.day!==todayKey);
+$('memoryNote').textContent=old.length?'فاكرة النعمة دي؟ «'+old[dayNum%old.length].text+'» قولي الحمد لله 🤍':'ابدئي املي برطمان النعم، وأنا هفكرك بيها.';
+$('blessMsg').textContent=jar.length?'في البرطمان '+jar.length.toLocaleString('ar-EG')+' من النعم، الحمد لله':'';
+}
+$('addBless').onclick=()=>{const v=$('bless').value.trim();if(!v)return;
+jar.push({day:todayKey,text:v});save('jar',jar);$('bless').value='';drawJar()};
+drawJar();
+
+/* اعرفيني */
+const me=load('me',{happy:[],sad:[],help:[]});
+function drawMe(){
+const open=isFriday||!(me.happy.length||me.help.length);
+$('meForm').hidden=!open;$('meWait').hidden=open;
+$('aboutMe').replaceChildren(...[['happy','بتفرحك'],['sad','بتضايقك'],['help','بتريحك']].filter(x=>me[x[0]].length).map(([k,t])=>el('p','حاجات '+t+': '+me[k].join('، '),'note')));
+}
+$('saveMe').onclick=()=>{
+['happy','sad','help'].forEach(k=>{const v=$('q-'+k).value.trim();if(v&&!me[k].includes(v))me[k].push(v);$('q-'+k).value=''});
+save('me',me);drawMe();drawMoods();
+};
+drawMe();
+
+/* لو يوم جديد بدأ والصفحة مفتوحة */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key(new Date())!==todayKey)location.reload()});
+</script>
+</body>
+</html>
